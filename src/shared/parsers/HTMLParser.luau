@@ -51,8 +51,9 @@ local function parseAttributes(attrString)
 		attrs[key] = value
 	end
 	-- Also handle boolean attributes (key without value)
-	for key in string.gmatch(attrString, "(%w+)[%s/>]") do
-		if not attrs[key] then
+	-- Consume each word even when no delimiter follows, avoiding repeated suffix scans.
+	for key, delimiter in string.gmatch(attrString, "(%w+)([%s/>]?)") do
+		if delimiter ~= "" and not attrs[key] then
 			attrs[key] = true
 		end
 	end
